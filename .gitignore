@@ -1,0 +1,9 @@
+# Signing secrets — never commit (keystore lives in ../signing)
+*.keystore
+keystore-password.txt
+*.idsig
+signing/
+
+# Build outputs
+build/
+*.apk

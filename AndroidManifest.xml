@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.xulanchu.liquidExperiment"
+    android:versionCode="100"
+    android:versionName="0.1.0">
+
+    <!-- Android 13-14 only by design: AGSL refraction needs 13+, and
+         15+ already has LiquidTab. maxSdkVersion blocks install on 15+. -->
+    <!-- About page: GitHub avatar + in-app update check only.
+         Module injection into host apps does not use the network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Package visibility for the home catalog install check only;
+         no QUERY_ALL_PACKAGES broad permission. -->
+    <queries>
+        <package android:name="com.tencent.mm" />
+        <package android:name="com.tencent.mobileqq" />
+        <package android:name="com.eg.android.AlipayGphone" />
+        <package android:name="com.ss.android.ugc.aweme" />
+        <package android:name="com.ss.android.ugc.aweme.lite" />
+        <package android:name="com.smile.gifmaker" />
+        <package android:name="com.kuaishou.nebula" />
+        <package android:name="com.netease.cloudmusic" />
+        <package android:name="com.kugou.android" />
+        <package android:name="com.tencent.qqmusic" />
+        <package android:name="com.tencent.gamehelper.smoba" />
+        <package android:name="tv.danmaku.bili" />
+        <package android:name="com.aliyun.tongyi" />
+        <package android:name="com.cainiao.wireless" />
+        <package android:name="com.xingin.xhs" />
+        <package android:name="com.jiongji.andriod.card" />
+        <package android:name="com.tencent.hunyuan.app.chat" />
+        <package android:name="com.baidu.homework" />
+        <package android:name="com.xunmeng.pinduoduo" />
+        <package android:name="com.sankuai.meituan" />
+        <package android:name="com.taobao.taobao" />
+        <package android:name="com.max.xiaoheihe" />
+        <package android:name="com.phoenix.read.oversea.gp" />
+        <package android:name="com.chinamobile.mcloud" />
+    </queries>
+
+    <uses-sdk
+        android:minSdkVersion="33"
+        android:targetSdkVersion="34"
+        android:maxSdkVersion="34" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:hasCode="true">
+
+        <!-- Desktop entry: settings UI, openable from the launcher
+             without going through the Vector/LSPosed manager. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@android:style/Theme.Material.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Serves tuning values to the module code inside host apps.
+             Exported and read-only; values are plain dp numbers/flags. -->
+        <!-- v0.0.34 Meituan config channel: answers Meituan's
+             config request broadcast with plain switch flags
+             (its process cannot reach the provider or read the
+             mirrored file; see MeituanConfigChannel). -->
+        <receiver
+            android:name=".MeituanConfigReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="io.github.xulanchu.liquidExperiment.MEITUAN_CONFIG_REQUEST" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name=".ConfigProvider"
+            android:authorities="io.github.xulanchu.liquidExperiment.config"
+            android:exported="true" />
+    </application>
+
+</manifest>

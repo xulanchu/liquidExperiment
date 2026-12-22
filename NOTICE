@@ -1,0 +1,56 @@
+拟态实验室 LiquidExperiment
+Copyright (c) 2026 许岚初 (xulanchu)
+Licensed under the MIT License (see LICENSE), the same license as the
+upstream pdd-LiquidGlass. In short: anyone may freely use, copy,
+modify, reverse-engineer, distribute and republish this software
+(including commercially), provided the copyright and license notices
+are retained; the software is provided "as is" without warranty.
+
+Attribution / 致谢与上游标注
+==============================
+
+1. lengroo/pdd-LiquidGlass — MIT License
+   https://github.com/lengroo/pdd-LiquidGlass
+   直接上游：本项目的核心渲染（AGSL 液态玻璃折射、液滴拖拽）与
+   安装器架构源自该项目并在此基础上改编、扩展（多应用通用框架、
+   淘宝适配、两级设置界面、原创图标为本项目新增）。保留其版权与
+   MIT 许可声明。
+
+2. liuran001/WeChat-LiquidGlass — MIT License
+   https://github.com/liuran001/WeChat-LiquidGlass
+   上游的源头项目：pdd-LiquidGlass 源自该项目，本项目经
+   pdd-LiquidGlass 间接承继其代码与设计。保留其版权声明
+   （Copyright (c) 2026 liuran001，见 LICENSE）。
+
+3. big-dictator/LiquidTab — GPL-3.0 License
+   https://github.com/big-dictator/LiquidTab
+   仅产品定位灵感参考（多应用液态玻璃底栏，Android 15+）；本项目
+   为 Android 13–14 的平替，未使用其任何代码。
+
+4. Alipay adapter — MIT License
+   支付宝适配由用户以 MiniMax M4 制作，fork 自 lengroo/pdd-LiquidGlass
+   (MIT)，于 v0.0.20 并入本项目（AlipayOverlay 叠加层及其在
+   TabBarBridge / LiquidGlassPanel / Backdrop 中的嫁接部分）。
+   保留其版权与 MIT 许可声明。
+
+5. Xiaoheihe adapter — MIT License
+   小黑盒适配由用户以 MiniMax M4 制作，fork 自 lengroo/pdd-LiquidGlass
+   (MIT)，于 v0.0.32 并入本项目（HeyboxOverlay / HeyboxHostAdapter /
+   SwipeSelectController 叠加层及其在 TabBarBridge 中的嫁接部分）。
+   保留其版权与 MIT 许可声明。
+
+6. sjtt2/HeyBox-LiquidGlass — MIT License
+   https://github.com/sjtt2/HeyBox-LiquidGlass
+   上游 pdd-LiquidGlass 的灵感来源（其鸣谢所列），本项目经
+   上游间接承继其设计灵感。
+
+7. tiann/KernelSU
+   https://github.com/tiann/KernelSU
+   拖拽形变的速度曲线参考其 FloatingBottomBar（上游鸣谢所列）。
+
+8. libxposed/api (API 102) — Apache-2.0 License
+   https://github.com/libxposed/api
+   所用 Xposed 框架接口。
+
+本软件与淘宝、拼多多、微信、QQ、支付宝及 LiquidTab 作者无隶属关系；
+各应用名称与商标归其权利人所有。
